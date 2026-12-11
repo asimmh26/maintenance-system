@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نظام دعم قرار أولوية طلبات الصيانة</title>
+<meta name="claude:search" content="منصة ويب عربية لدعم قرار تصنيف طلبات الصيانة الجامعية. يدخل المستخدم خمسة معايير فيحصل فورًا على مستوى الأولوية وإجراء التنفيذ، مع شرح القاعدة المطبقة وسيناريو ماذا لو، مع رسم تفاعلي لشجرة القرار يظلل المسار المتبع، وجدول قرار مظلل، وجدول لاختبار دقة النظام يحسب نسبة التطابق مع قرارات متوقعة. تدعم الوضعين الفاتح والداكن. تشبه أنظمة دعم القرار المبنية على القواعد.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f8;--card:#fff;--tx:#18202a;--mu:#586573;--bd:#d6dce3;--ac:#1d5fd1;--on:#fff;--e:#b3261e;--eb:#fdecea;--h:#a24a00;--hb:#fff0dc;--n:#1a5a9e;--nb:#e5f0fc;--l:#2a6e30;--lb:#e7f4e8;--hl:#fff3b0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161b;--card:#1b2128;--tx:#e8ecf0;--mu:#9ba7b3;--bd:#323b45;--ac:#6aa8ff;--on:#0a1626;--e:#ff9a90;--eb:#3b1f1d;--h:#ffb866;--hb:#3a2813;--n:#86bcff;--nb:#172a40;--l:#86cf8c;--lb:#1a301c;--hl:#4d4410;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161b;--card:#1b2128;--tx:#e8ecf0;--mu:#9ba7b3;--bd:#323b45;--ac:#6aa8ff;--on:#0a1626;--e:#ff9a90;--eb:#3b1f1d;--h:#ffb866;--hb:#3a2813;--n:#86bcff;--nb:#172a40;--l:#86cf8c;--lb:#1a301c;--hl:#4d4410;color-scheme:dark}
+:root{--ac:#0b6e69;--hd:#0f3b57;--bg:#edf2f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#4fd1c5;--on:#06201e;--hd:#0a2230;--bg:#0f1418}}
+:root[data-theme="dark"]{--ac:#4fd1c5;--on:#06201e;--hd:#0a2230;--bg:#0f1418}
+.hd{background:var(--hd);color:#fff;border-radius:14px;padding:20px 18px;margin:8px 0 14px}
+.hd small{display:block;color:#a8dcd6;margin-bottom:4px}
+.hd h1{color:#fff;margin:0 0 6px;font-size:1.6rem}
+.hd p{margin:0;color:#d5e6ef}
+.card h3{border-inline-start:4px solid var(--ac);padding-inline-start:10px}
+.st{margin:0 0 14px;padding-inline-start:22px;color:var(--mu);font-size:.95rem}
+#tv{min-width:640px;width:100%;height:auto;display:block}
+#tv text{text-anchor:middle;dominant-baseline:central;font-size:10.5px;fill:var(--tx);font-family:inherit}
+#tv .el{font-size:10px;fill:var(--mu)}
+#tv .ed{fill:none;stroke:var(--mu);stroke-opacity:.6;stroke-width:1.2}
+#tv .ed.on{stroke:var(--ac);stroke-opacity:1;stroke-width:3.5}
+#tv .nd rect{fill:var(--card);stroke:var(--mu)}
+#tv .nd.on rect{fill:var(--hl);stroke:var(--ac);stroke-width:2.5}
+#tv .lf rect{fill:var(--cb);stroke:var(--c)}
+#tv .lf text{fill:var(--c);font-weight:700}
+#tv .lf.on rect{stroke:var(--ac);stroke-width:3.5}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.3em 0 .1em}
+h3{margin:0 0 10px;font-size:1.1rem}
+h4{margin:14px 0 4px}
+.mu{color:var(--mu);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:14px 0}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-weight:700;margin-bottom:6px;padding:0}
+.g,.row{display:flex;flex-wrap:wrap;gap:8px}
+.row{margin-top:10px;align-items:center}
+.o{position:relative;cursor:pointer}
+.o input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.o span{display:block;padding:8px 14px;border:1.5px solid var(--bd);border-radius:10px}
+.o:has(input:checked) span{border-color:var(--ac);background:var(--ac);color:var(--on);font-weight:700}
+.o:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px;border-radius:10px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--ac);background:transparent;color:var(--ac);padding:7px 14px}
+button.p{background:var(--ac);color:var(--on);font-weight:700}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.e{--c:var(--e);--cb:var(--eb)}.h{--c:var(--h);--cb:var(--hb)}.n{--c:var(--n);--cb:var(--nb)}.l{--c:var(--l);--cb:var(--lb)}
+.res{background:var(--cb);border:2px solid var(--c);border-radius:12px;padding:16px;margin:14px 0}
+.res h2{margin:0 0 2px;color:var(--c);font-size:1.4rem}
+.ch{display:inline-block;padding:1px 10px;border:1px solid var(--bd);border-radius:999px;margin:3px 2px;background:var(--card);color:var(--tx)}
+.fin{border-color:var(--c);font-weight:700}
+.ar{color:var(--mu);margin:0 3px}
+.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;text-align:center;font-size:.9rem}
+th,td{border:1px solid var(--bd);padding:5px 6px}
+tr.hl td{background:var(--hl);font-weight:700}
+ul{margin:4px 0;padding-inline-start:20px}
+body{font-family:"Tajawal","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;font-size:17px;line-height:1.8}
+main{max-width:1040px;padding:18px}
+.card{padding:20px}
+h3{font-size:1.25rem}
+legend{font-size:1.05rem}
+.o span{padding:10px 16px}
+button{padding:10px 18px;font-size:1rem}
+.res h2{font-size:1.7rem}
+.ch{font-size:1rem;padding:3px 12px}
+table{font-size:1rem}
+th{background:var(--bg)}
+th,td{padding:8px}
+.num{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 16px}
+.num label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.num small{font-weight:400;color:var(--mu);font-size:.88rem}
+.num input,#at input,#at select{font:inherit;padding:8px 10px;border:1.5px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+.num input{width:210px;font-size:1.1rem}
+#at{min-width:940px}
+#at input{width:160px}
+#at select{padding:4px;max-width:100%}
+.ok{color:var(--l);font-weight:700}.no{color:var(--e);font-weight:700}
+.ph{text-align:center;color:var(--mu)}
+#tv{min-width:980px}
+#tv text{font-size:11.5px}
+#tv .el{font-size:11px}
+@media(min-width:960px){main{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}main>.hd,main>section:nth-of-type(n+4){grid-column:1/-1}}
+@media(max-width:959px){#ph{display:none}}
+:root{--k0:#b3261e;--k1:#9a4400;--k2:#1a5a9e;--k3:#6a3fb0;--k4:#0b6e69;--mu:#445160;--bd:#bcc6d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k0:#ff9a90;--k1:#ffb866;--k2:#86bcff;--k3:#c9aaff;--k4:#4fd1c5;--mu:#b6c0ca;--bd:#46525e}}
+:root[data-theme="dark"]{--k0:#ff9a90;--k1:#ffb866;--k2:#86bcff;--k3:#c9aaff;--k4:#4fd1c5;--mu:#b6c0ca;--bd:#46525e}
+.k0{--k:var(--k0)}.k1{--k:var(--k1)}.k2{--k:var(--k2)}.k3{--k:var(--k3)}.k4{--k:var(--k4)}
+body{font-weight:500}
+.mu{font-size:1rem}
+b,th,legend,h3,h4{font-weight:700}
+h4{border-top:1px solid var(--bd);padding-top:12px;margin-top:16px}
+.card{border-top:4px solid var(--ac)}
+.card h3{border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:14px}
+#f fieldset{border:0;border-inline-start:5px solid var(--k);padding:2px 14px 12px;margin:0 0 16px}
+#f fieldset:nth-of-type(1){--k:var(--k0)}#f fieldset:nth-of-type(2){--k:var(--k1)}#f fieldset:nth-of-type(3){--k:var(--k2)}#f fieldset:nth-of-type(4){--k:var(--k3)}#f fieldset:nth-of-type(5){--k:var(--k4)}
+#f legend{color:var(--k);font-size:1.1rem}
+#f .o:has(input:checked) span{background:var(--k);border-color:var(--k);color:var(--on)}
+.o span{border-width:2px}
+.st{list-style:none;counter-reset:s;padding:0}
+.st li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.st li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+ul{list-style:none;padding:0}
+ul li{margin:6px 0;padding-inline-start:22px;position:relative}
+ul li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ac))}
+.ch[class*=" k"]{border:2px solid var(--k);color:var(--k);font-weight:700}
+table{border:2px solid var(--mu)}
+th{border-bottom:3px solid var(--ac);font-size:.95rem}
+th,td{border-color:var(--bd)}
+#tb th:nth-child(2),#at th:nth-child(3){border-top:5px solid var(--k0)}
+#tb th:nth-child(3),#at th:nth-child(4){border-top:5px solid var(--k1)}
+#tb th:nth-child(4),#at th:nth-child(5){border-top:5px solid var(--k2)}
+#tb th:nth-child(5),#at th:nth-child(6){border-top:5px solid var(--k3)}
+#tb th:nth-child(6),#at th:nth-child(7){border-top:5px solid var(--k4)}
+#tb tbody tr:nth-child(even) td,#at tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--mu) 9%,transparent)}
+#tb tbody tr td.dc{background:var(--cb);color:var(--c);font-weight:700}
+#tb tbody tr.hl td{background:var(--hl);color:var(--tx)}
+#tv text{font-weight:600}
+#tv .el{fill:var(--tx);font-weight:500}
+#tv .nd rect{stroke:var(--k);stroke-width:2}
+#tv .nd text{fill:var(--k)}
+.hn{font-style:normal;color:var(--ac);font-weight:700;min-height:1.7em}
+.set{margin:0 0 14px;border:1px dashed var(--mu);border-radius:10px;padding:8px 14px}
+.set summary{cursor:pointer;font-weight:700}
+.set .num{margin:10px 0 4px}
+.nl,.dl{display:flex;flex-direction:column;gap:4px;font-weight:700;margin:6px 0 10px}
+.dl{margin:14px 0 18px}
+.nl small,.dl small{font-weight:400;color:var(--mu);font-size:.88rem}
+.nl input{font:inherit;font-size:1.1rem;padding:8px 10px;border:1.5px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);width:210px}
+.dl textarea{font:inherit;padding:8px 10px;border:1.5px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);resize:vertical}
+#dsc{margin:4px 0;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header class="hd"><small>دراسة حالة: تحليل وتصميم نظم الأعمال (1)</small><h1>نظام دعم قرار أولوية طلبات الصيانة الجامعية</h1>
+<p>حدّد أولوية البلاغ وإجراء التنفيذ المناسب خلال ثوانٍ، مع شرح كامل لسبب القرار.</p></header>
+
+<section class="card">
+<h3>أدخل بيانات الطلب</h3>
+<ol class="st"><li>اختر قيمة واحدة لكل معيار من المعايير الخمسة، أو جرّب حالة جاهزة.</li><li>اضغط «حدد القرار» لتظهر الأولوية والإجراء.</li><li>اضغط «لماذا هذا القرار؟» لعرض القاعدة المطبقة ومسارها في الشجرة.</li></ol>
+<div class="row" id="s"></div>
+<div class="num"><label>اكتب الرقم <small>(<b id="hA">30</b> فأكثر = كثير)</small><input type="number" id="nA" min="0" inputmode="numeric" placeholder="مثال: 45"><em class="hn" id="nAh"></em></label><label>اكتب الرقم <small>(أكثر من <b id="hD">3</b> أيام = متأخر)</small><input type="number" id="nD" min="0" inputmode="numeric" placeholder="مثال: 5"><em class="hn" id="nDh"></em></label></div>
+<label class="dl">وصف المشكلة <small>(اختياري، للتوثيق فقط ولا يؤثر في القرار)</small><textarea id="dv" rows="2" maxlength="200" placeholder="مثال: ماس كهربائي في مختبر الحاسب بالدور الثاني"></textarea></label>
+<details class="set"><summary>إعدادات الحدود (اختياري)</summary><div class="num"><label>حد «كثير»: عدد المتأثرين يساوي أو يزيد على<input type="number" id="tA" min="1" value="30"></label><label>حد «متأخر»: أيام التأخر أكثر من<input type="number" id="tD" min="0" value="3"></label></div></details>
+<div id="f" style="margin-top:14px"></div>
+<div class="row"><button class="p" id="go" type="button">حدد القرار</button><button id="rs" type="button">إعادة ضبط</button></div>
+<p id="msg" class="mu" role="alert"></p>
+</section>
+
+<section id="ph" class="card ph"><h3>النتيجة</h3><p>ستظهر نتيجة القرار هنا بعد إدخال المعايير الخمسة والضغط على «حدد القرار».</p></section>
+<section id="res" class="res" hidden aria-live="polite">
+<div class="mu">القرار</div>
+<h2 id="lvl"></h2>
+<div id="tm"></div>
+<div id="rid" class="mu"></div>
+<div id="dsc"></div>
+<div class="row"><button id="wb" type="button" aria-expanded="false">لماذا هذا القرار؟</button><button id="cp" type="button">نسخ ملخص القرار</button><button id="ad" type="button">أضف للاختبار</button></div>
+<div id="why" hidden>
+<h4>الشرح (XAI): القاعدة والشروط المستخدمة</h4><p id="ex"></p>
+<h4>مسار شجرة القرار</h4><div id="pt"></div>
+<h4>ماذا لو؟</h4><ul id="wi"></ul>
+</div>
+</section>
+
+<section class="card">
+<h3>شجرة القرار (المسار المتبع مظلل)</h3>
+<div class="w"><svg id="tv" viewBox="0 0 760 538" role="img" aria-label="شجرة القرار"></svg></div>
+<p class="mu">تبدأ الشجرة من اليمين بمعيار السلامة (C1). كل فرع يمثل قيمة معيار، وتنتهي الأوراق بأحد القرارات A1 إلى A7.</p>
+</section>
+
+<section class="card">
+<h3>جدول القرار (القاعدة المطبقة مظللة)</h3>
+<div class="w"><table id="tb"></table></div>
+<h4>القرارات الممكنة</h4><ul id="lg"></ul>
+<p id="chk" class="mu"></p>
+<p class="mu">النظام قائم على قواعد صريحة وليس على نموذج ذكاء اصطناعي يقرر، لذلك يطابق الشرح القرار تمامًا. الحدود الرقمية (30 متأثرًا، 3 أيام) افتراضية.</p>
+</section>
+<section class="card">
+<h3>اختبار دقة النظام</h3>
+<p class="mu">سجّل حالات حقيقية، وحدد القرار الذي يتوقعه مشرف الصيانة لكل حالة. تقارن المنصة قرارها بقراره وتحسب نسبة التطابق. الحالات الخمس الجاهزة بلا قرار متوقع، فأكمله من تقدير مختص. تُحفظ الحالات تلقائيًا في هذا المتصفح.</p>
+<div class="w"><table id="at"></table></div>
+<div class="row"><button id="ac" type="button">إضافة حالة</button><button id="ae" type="button">تحميل الحالات الخمس الجاهزة</button><button id="ax" type="button">مسح الجدول</button><button id="aq" type="button">نسخ الجدول</button></div>
+<p id="ar2" class="mu" role="status"></p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),f=$('#f');
+const S=['خطر السلامة','التأثير التعليمي','عدد المتأثرين','التأخر','توفر الموارد'];
+const Q=[['خطر على السلامة (C1)',[['y','نعم'],['n','لا']]],
+['تأثير العطل على العملية التعليمية (C2)',[['F','تعطيل كامل'],['P','تعطيل جزئي'],['N','لا يوجد تأثير']]],
+['عدد المتأثرين (C3)',[['m','كثير (30 فأكثر)'],['l','قليل (أقل من 30)']]],
+['تأخر الطلب (C4)',[['d','متأخر (أكثر من 3 أيام)'],['t','ضمن المدة']]],
+['توفر الفني والقطع داخليًا (C5)',[['a','متوفر'],['u','غير متوفر']]]];
+const R=[["y","*","*","*","a","A1"],["y","*","*","*","u","A2"],["n","F","*","*","a","A3"],["n","F","*","*","u","A4"],["n","P","m","*","a","A3"],["n","P","m","*","u","A4"],["n","P","l","d","a","A3"],["n","P","l","d","u","A4"],["n","P","l","t","a","A5"],["n","P","l","t","u","A6"],["n","N","m","d","a","A3"],["n","N","m","d","u","A4"],["n","N","m","t","a","A5"],["n","N","m","t","u","A6"],["n","N","l","d","a","A5"],["n","N","l","d","u","A6"],["n","N","l","t","*","A7"]];
+const A={A1:['e','طوارئ: تنفيذ داخلي فوري','خلال 4 ساعات'],A2:['e','طوارئ: عزل الموقع واستدعاء مقاول خارجي','فورًا'],A3:['h','أولوية عالية: تنفيذ داخلي','خلال 24 ساعة'],A4:['h','أولوية عالية: طلب شراء أو مقاول عاجل','إجراء عاجل'],A5:['n','أولوية عادية: تنفيذ داخلي','خلال 5 أيام عمل'],A6:['n','أولوية عادية: طلب شراء قطع ثم الجدولة','بعد توفر القطع'],A7:['l','غير عاجل: ضمن الصيانة الدورية','حسب الجدول الدوري']};
+const L={y:'نعم',n:'لا',F:'كامل',P:'جزئي',N:'لا يوجد',m:'كثير',l:'قليل',d:'متأخر',t:'ضمن المدة',a:'متوفر',u:'غير متوفر','*':'-'};
+const PH={y:'العطل يمثل خطرًا على السلامة',n:'لا يوجد خطر على السلامة',F:'العطل يعطل العملية التعليمية بالكامل',P:'العطل يعطل العملية التعليمية جزئيًا',N:'لا تأثير على العملية التعليمية',m:'عدد المتأثرين كثير (30 فأكثر)',l:'عدد المتأثرين قليل (أقل من 30)',d:'الطلب متأخر (أكثر من 3 أيام)',t:'الطلب ضمن المدة المحددة',a:'الفني والقطع متوفرون داخليًا',u:'الفني أو القطع غير متوفرين داخليًا'};
+const SM=[['ماس كهربائي في مختبر','yFmta'],['تكييف قاعة معطل','nPmtu'],['باب مكتب لا يُغلق جيدًا','nNlta'],['مصباح متأخر منذ أسبوع','nNldu'],['تسرب مياه قرب الأجهزة','yPmtu']];
+const K=[0,1,2,3,4];
+const hit=(r,v)=>r.slice(0,5).every((x,k)=>x==='*'||x===v[k]);
+const match=v=>R.findIndex(r=>hit(r,v));
+let shown=false;
+
+f.innerHTML=Q.map((q,i)=>'<fieldset><legend>'+q[0]+'</legend><div class="g">'+q[1].map(o=>'<label class="o"><input type="radio" name="c'+i+'" value="'+o[0]+'"><span>'+o[1]+'</span></label>').join('')+'</div></fieldset>').join('');
+$('#s').innerHTML='<span class="mu">جرّب حالة جاهزة:</span>'+SM.map((s,i)=>'<button type="button" data-i="'+i+'">'+s[0]+'</button>').join('');
+$('#tb').innerHTML='<thead><tr><th>القاعدة</th>'+S.map((s,k)=>'<th>C'+(k+1)+'<br>'+s+'</th>').join('')+'<th>القرار</th></tr></thead><tbody>'+R.map((r,i)=>'<tr><td>R'+(i+1)+'</td>'+r.slice(0,5).map(x=>'<td>'+L[x]+'</td>').join('')+'<td class="dc '+A[r[5]][0]+'">'+r[5]+'</td></tr>').join('')+'</tbody>';
+$('#lg').innerHTML=Object.entries(A).map(([k,a])=>'<li class="'+a[0]+'"><b>'+k+'</b>: '+a[1]+' — '+a[2]+'</li>').join('');
+
+function T(rs,k){
+  while(k<5&&rs.every(i=>R[i][k]==='*'))k++;
+  if(k>4)return{a:R[rs[0]][5],r:rs[0]};
+  return{k,c:[...new Set(rs.map(i=>R[i][k]))].map(x=>[x,T(rs.filter(i=>R[i][k]===x),k+1)])};
+}
+const tree=T(R.map((_,i)=>i),0);
+const N5=['السلامة','التأثير','المتأثرون','التأخر','الموارد'];
+let nid=0,ly=0,eg='',ng='';
+(function lay(n,d){
+  n.id=nid++;
+  if(n.a){n.y=ly++;n.d=5;return}
+  n.d=d;n.c.forEach(c=>lay(c[1],d+1));
+  n.y=(n.c[0][1].y+n.c[n.c.length-1][1].y)/2;
+})(tree,0);
+(function em(n,px,py,lb){
+  const cx=n.a?30:700-n.d*134,cy=25+n.y*30;
+  if(px!==null){
+    const x2=cx+(n.a?22:40),xm=px-8;
+    eg+='<path id="e'+n.id+'" class="ed" d="M'+px+' '+py+'H'+xm+'V'+cy+'H'+x2+'"/><text class="el" x="'+((xm+x2)/2)+'" y="'+(cy-9)+'">'+lb+'</text>';
+  }
+  if(n.a){
+    ng+='<g id="n'+n.id+'" class="lf '+A[n.a][0]+'"><rect x="'+(cx-22)+'" y="'+(cy-11)+'" width="44" height="22" rx="6"/><text x="'+cx+'" y="'+cy+'">'+n.a+'</text></g>';
+    return;
+  }
+  ng+='<g id="n'+n.id+'" class="nd k'+n.k+'"><rect x="'+(cx-40)+'" y="'+(cy-11)+'" width="80" height="22" rx="6"/><text x="'+cx+'" y="'+cy+'">C'+(n.k+1)+' '+N5[n.k]+'</text></g>';
+  n.c.forEach(c=>em(c[1],cx-40,cy,L[c[0]]));
+})(tree,null,0,'');
+$('#tv').innerHTML=eg+ng;
+function mark(v){
+  const tv=$('#tv'),fg=tv.querySelector('g');
+  tv.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
+  let n=tree;
+  for(;;){
+    $('#n'+n.id).classList.add('on');
+    if(n.a)return;
+    const ch=n.c.find(c=>c[0]===v[n.k])[1],e=$('#e'+ch.id);
+    e.classList.add('on');tv.insertBefore(e,fg);n=ch;
+  }
+}
+
+let ok=0;
+for(const c1 of 'yn')for(const c2 of 'FPN')for(const c3 of 'ml')for(const c4 of 'dt')for(const c5 of 'au'){
+  const v=[c1,c2,c3,c4,c5];if(R.filter(r=>hit(r,v)).length===1)ok++;
+}
+$('#chk').textContent='التحقق الآلي: '+ok+' من 48 توليفة ممكنة تطابق قاعدة واحدة فقط (بدون تعارض أو نقص).';
+
+const get=()=>Q.map((_,i)=>{const e=f.querySelector('input[name=c'+i+']:checked');return e?e.value:null});
+
+function decide(){
+  const v=get(),m=$('#msg');
+  if(v.includes(null)){m.textContent='أكمل اختيار المعايير الخمسة أولًا للحصول على القرار.';return}
+  m.textContent='';shown=true;
+  const i=match(v),r=R[i],a=A[r[5]];
+  const used=K.filter(k=>r[k]!=='*'),un=K.filter(k=>r[k]==='*');
+  const res=$('#res');res.hidden=false;res.className='res '+a[0];
+  $('#lvl').textContent=a[1];
+  $('#tm').textContent='الإطار الزمني: '+a[2];
+  $('#rid').textContent='القاعدة المطبقة: R'+(i+1)+' ← '+r[5];
+  $('#ex').textContent='طُبّقت القاعدة R'+(i+1)+' لأن: '+used.map(k=>PH[r[k]]).join('؛ ')+'. لذلك القرار هو «'+a[1]+'» ('+r[5]+').'+(un.length?' المعايير التي لم تؤثر في هذه القاعدة: '+un.map(k=>'C'+(k+1)).join('، ')+'.':'');
+  $('#pt').innerHTML=used.map(k=>'<span class="ch k'+k+'">C'+(k+1)+': '+L[r[k]]+'</span>').join('<span class="ar">←</span>')+'<span class="ar">←</span><span class="ch fin">'+r[5]+'</span>';
+  const w=[];
+  K.forEach(k=>Q[k][1].forEach(o=>{
+    if(o[0]===v[k])return;
+    const v2=v.slice();v2[k]=o[0];
+    const b=R[match(v2)][5];
+    if(A[b][1]!==a[1])w.push('لو كان «'+S[k]+'» = '+o[1]+' لصار القرار: '+A[b][1]+' ('+b+')');
+  }));
+  $('#wi').innerHTML=w.length?w.map(x=>'<li>'+x+'</li>').join(''):'<li>لا يغيّر أي تعديل في معيار واحد هذا القرار.</li>';
+  document.querySelectorAll('#tb tbody tr').forEach((t,j)=>t.classList.toggle('hl',j===i));
+  mark(v);
+  $('#ph').hidden=true;
+  if(innerWidth<960&&!window._seen)$('#res').scrollIntoView({behavior:'smooth',block:'start'});
+  window._seen=1;hn();$('#dsc').textContent=$('#dv').value.trim()?'الوصف: '+$('#dv').value.trim():'';
+  sumTxt=($('#dv').value.trim()?'الوصف: '+$('#dv').value.trim()+'\n':'')+'القرار: '+a[1]+' ('+r[5]+')، '+a[2]+'.\n'+$('#ex').textContent;
+}
+
+let sumTxt='';
+const setR=(k,val)=>{[...f.querySelectorAll('input[name=c'+k+']')].find(x=>x.value===val).checked=true};
+$('#nA').oninput=e=>{if(e.target.value!=='')setR(2,+e.target.value>=TA()?'m':'l');if(shown)decide()};
+$('#nD').oninput=e=>{if(e.target.value!=='')setR(3,+e.target.value>TD()?'d':'t');if(shown)decide()};
+f.addEventListener('change',e=>{if(e.target.name==='c2')$('#nA').value='';if(e.target.name==='c3')$('#nD').value=''});
+$('#cp').onclick=async()=>{const b=$('#cp');try{await navigator.clipboard.writeText(sumTxt);b.textContent='تم النسخ'}catch(x){b.textContent='تعذر النسخ'}setTimeout(()=>{b.textContent='نسخ ملخص القرار'},1800)};
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const AO=Object.keys(A).map(k=>[k,k]);
+let TC=SM.map(s=>({n:s[0],v:[...s[1]],x:''}));
+const sv=()=>{try{localStorage.setItem('mdp-tc',JSON.stringify(TC))}catch(x){}};
+try{const s0=JSON.parse(localStorage.getItem('mdp-tc')||'null');if(Array.isArray(s0)&&s0.every(c=>c&&Array.isArray(c.v)&&c.v.length===5))TC=s0}catch(x){}
+const sel=(r,g,o,val)=>'<select data-r="'+r+'" data-g="'+g+'"><option value="">—</option>'+o.map(x=>'<option value="'+x[0]+'"'+(x[0]===val?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';
+const sys=c=>{if(c.v.includes(''))return'';const i=match(c.v);return i<0?'':R[i][5]};
+function up(r){const c=TC[r],s=sys(c),m=$('#mt'+r);$('#sy'+r).textContent=s;m.className='';m.textContent='';if(s&&c.x){m.textContent=s===c.x?'مطابق':'مختلف';m.className=s===c.x?'ok':'no'}}
+function sm(){const d=TC.filter(c=>sys(c)&&c.x),k=d.filter(c=>sys(c)===c.x).length;$('#ar2').textContent=d.length?'الحالات المقيّمة: '+d.length+' — المتطابقة: '+k+' — نسبة الدقة: '+Math.round(k/d.length*100)+'%':'اختر المعايير الخمسة والقرار المتوقع لحالة واحدة على الأقل لتظهر نسبة الدقة.'}
+function rt(){
+  $('#at').innerHTML='<thead><tr><th>#</th><th>الوصف</th>'+S.map((s,k)=>'<th>C'+(k+1)+'<br>'+s+'</th>').join('')+'<th>القرار المتوقع</th><th>قرار النظام</th><th>التطابق</th></tr></thead><tbody>'+TC.map((c,r)=>'<tr><td>'+(r+1)+'</td><td><input data-r="'+r+'" data-g="n" value="'+esc(c.n)+'"></td>'+Q.map((q,k)=>'<td>'+sel(r,k,q[1].map(o=>[o[0],L[o[0]]]),c.v[k])+'</td>').join('')+'<td>'+sel(r,'x',AO,c.x)+'</td><td id="sy'+r+'"></td><td id="mt'+r+'"></td></tr>').join('')+'</tbody>';
+  TC.forEach((_,r)=>up(r));sm();sv();
+}
+const th=e=>{const t=e.target,r=t.dataset.r;if(r===undefined)return;const c=TC[r],g=t.dataset.g;if(g==='n')c.n=t.value;else if(g==='x')c.x=t.value;else c.v[+g]=t.value;up(r);sm();sv()};
+$('#at').addEventListener('input',th);$('#at').addEventListener('change',th);
+$('#ac').onclick=()=>{TC.push({n:'',v:['','','','',''],x:''});rt()};
+$('#ae').onclick=()=>{TC=SM.map(s=>({n:s[0],v:[...s[1]],x:''}));rt()};
+$('#ax').onclick=()=>{TC=[];rt()};
+rt();
+
+const TA=()=>{const x=parseFloat($('#tA').value);return x>0?x:30},TD=()=>{const x=parseFloat($('#tD').value);return x>=0?x:3};
+const rd=()=>{if($('#nA').value!=='')setR(2,+$('#nA').value>=TA()?'m':'l');if($('#nD').value!=='')setR(3,+$('#nD').value>TD()?'d':'t')};
+const hn=()=>{const a=$('#nA').value,d=$('#nD').value;$('#nAh').textContent=a===''?'':'← '+(+a>=TA()?'كثير':'قليل');$('#nDh').textContent=d===''?'':'← '+(+d>TD()?'متأخر':'ضمن المدة')};
+function thr(){
+  const a=TA(),d=TD();
+  Q[2][1][0][1]='كثير ('+a+' فأكثر)';Q[2][1][1][1]='قليل (أقل من '+a+')';Q[3][1][0][1]='متأخر (أكثر من '+d+' أيام)';
+  PH.m='عدد المتأثرين كثير ('+a+' فأكثر)';PH.l='عدد المتأثرين قليل (أقل من '+a+')';PH.d='الطلب متأخر (أكثر من '+d+' أيام)';
+  [2,3].forEach(k=>[...f.querySelectorAll('input[name=c'+k+']')].forEach((x,i)=>{x.nextSibling.textContent=Q[k][1][i][1]}));
+  $('#hA').textContent=a;$('#hD').textContent=d;
+  if(shown)decide();
+}
+['#nA','#nD'].forEach(s=>$(s).addEventListener('input',hn));
+f.addEventListener('change',hn);
+['#tA','#tD'].forEach(s=>$(s).addEventListener('input',()=>{rd();thr();hn()}));
+$('#aq').onclick=async()=>{
+  const b=$('#aq'),st=c=>sys(c)&&c.x?(sys(c)===c.x?'مطابق':'مختلف'):'';
+  const t=['الوصف\t'+S.join('\t')+'\tالمتوقع\tالنظام\tالتطابق'].concat(TC.map(c=>[c.n].concat(c.v.map(x=>L[x]||'')).concat([c.x,sys(c),st(c)]).join('\t'))).join('\n');
+  try{await navigator.clipboard.writeText(t);b.textContent='تم النسخ'}catch(x){b.textContent='تعذر النسخ'}
+  setTimeout(()=>{b.textContent='نسخ الجدول'},1800);
+};
+
+(()=>{
+  const fs=f.querySelectorAll('fieldset');
+  [['#nA',2],['#nD',3]].forEach(([id,k])=>{
+    const l=$(id).closest('label'),g=fs[k].querySelector('.g'),o=document.createElement('div');
+    l.className='nl';o.className='mu';o.textContent='أو اختر مباشرة:';
+    fs[k].insertBefore(l,g);fs[k].insertBefore(o,g);
+  });
+  $('.num').remove();f.after($('.set'));
+})();
+$('#dv').addEventListener('input',()=>{if(shown)decide()});
+$('#ad').onclick=()=>{
+  const v=get();if(v.includes(null))return;
+  TC.push({n:$('#dv').value.trim(),v:v,x:''});rt();
+  const b=$('#ad');b.textContent='أُضيفت للجدول';setTimeout(()=>{b.textContent='أضف للاختبار'},1800);
+};
+
+$('#go').onclick=decide;
+f.addEventListener('change',()=>{if(shown)decide()});
+$('#wb').onclick=()=>{const w=$('#why');w.hidden=!w.hidden;$('#wb').setAttribute('aria-expanded',String(!w.hidden))};
+$('#s').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $('#nA').value='';$('#nD').value='';$('#dv').value=SM[b.dataset.i][0];[...SM[b.dataset.i][1]].forEach((c,k)=>{[...f.querySelectorAll('input[name=c'+k+']')].find(x=>x.value===c).checked=true});
+  decide();
+};
+$('#rs').onclick=()=>{
+  f.querySelectorAll('input').forEach(x=>x.checked=false);
+  $('#res').hidden=true;$('#ph').hidden=false;window._seen=0;$('#dv').value='';setTimeout(hn,0);$('#nA').value='';$('#nD').value='';$('#msg').textContent='';shown=false;
+  document.querySelectorAll('#tb tbody tr').forEach(t=>t.classList.remove('hl'));
+  $('#tv').querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
+};
+</script>
+</body>
+</html>
